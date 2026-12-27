@@ -2,7 +2,9 @@ sysctl -w net.ipv4.ip_forward=1
 
 # Interfaces
 ip link set eth0 up
-ip addr add 120.0.208.1/28 dev eth0
+# ip addr add 120.0.208.1/28 dev eth0 
+# la bonne address IP a mettre ici est 
+ip a a 120.0.208.66/30 dev eth0
 
 ip link set eth1 up
 ip addr add 120.0.209.1/28 dev eth1

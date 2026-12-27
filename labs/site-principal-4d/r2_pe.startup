@@ -1,0 +1,11 @@
+# Dans ce fichier je met le fichier de confiuration de R2_PE 
+
+ip link set eth0 up 
+ip link set eth2 up 
+ip link set eth1 up 
+
+
+ip a a 120.0.208.18/30 dev eth0 
+ip a a 120.0.208.25/30 dev eth1
+ip a a 120.0.208.65/30 dev eth2  
+

@@ -1,0 +1,10 @@
+# Je met les adresses IP convenables dans le cas du routeur R1_ASBR 
+
+ip a a 120.0.207.2/30 dev eth0 
+ip a a 120.0.233.1/30 dev eth1
+
+ip a a 120.0.208.17/30 dev eth3
+ip a a 120.0.208.21/30 dev eth4
+
+ip a a 120.0.209.1/26 dev eth2
+

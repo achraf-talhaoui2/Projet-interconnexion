@@ -1,0 +1,5 @@
+# Dans ce fichier je met les ficheirs de configuration de R3_BRAS 
+
+ip a a 120.0.208.22/30 dev eth0 
+ip a a 120.0.208.26/30 dev eth1 
+
