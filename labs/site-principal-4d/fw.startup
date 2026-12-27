@@ -25,19 +25,16 @@ iptables -P INPUT DROP
 iptables -P FORWARD DROP
 iptables -P OUTPUT ACCEPT
 
-# Flux établis et loopback / diagnostics
+# Flux établis et loopback / diagnostics INPUT
 iptables -A INPUT -i lo -j ACCEPT
 iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 iptables -A INPUT -p icmp -j ACCEPT
 
+# FORWARD : établis, isolation VLAN 50 avant ICMP, puis sorties
 iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
-iptables -A FORWARD -p icmp -j ACCEPT
-
-# Isolation VLAN 50 (Invités) vers VLAN 10 (Admin) et VLAN 40 (Serveurs internes)
 iptables -A FORWARD -s 10.13.50.0/24 -d 10.13.10.0/24 -j DROP
 iptables -A FORWARD -s 10.13.50.0/24 -d 10.13.40.0/24 -j DROP
-
-# Sortie LAN -> WAN / DMZ
+iptables -A FORWARD -p icmp -j ACCEPT
 iptables -A FORWARD -i eth2 -o eth0 -s 10.13.0.0/16 -j ACCEPT
 iptables -A FORWARD -i eth2 -o eth1 -s 10.13.0.0/16 -j ACCEPT
 
