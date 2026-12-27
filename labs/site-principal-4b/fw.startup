@@ -1,0 +1,8 @@
+ip link set eth2 up
+ip addr add 10.13.0.1/30 dev eth2
+ip route add 10.13.10.0/24 via 10.13.0.2
+ip route add 10.13.20.0/24 via 10.13.0.2
+ip route add 10.13.30.0/24 via 10.13.0.2
+ip route add 10.13.40.0/24 via 10.13.0.2
+ip route add 10.13.50.0/24 via 10.13.0.2
+ip route add 10.13.99.0/24 via 10.13.0.2
