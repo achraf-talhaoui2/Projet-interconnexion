@@ -41,4 +41,4 @@ iptables -A FORWARD -i eth2 -o eth0 -s 10.13.0.0/16 -j ACCEPT
 iptables -A FORWARD -i eth2 -o eth1 -s 10.13.0.0/16 -j ACCEPT
 
 # SNAT vers le bloc public du groupe R5
-iptables -t nat -A POSTROUTING -o eth0 -s 10.13.0.0/16 -j SNAT --to-source 120.0.208.1
+iptables -t nat -A POSTROUTING -o eth0 -s 10.13.0.0/16 -j SNAT --to-source 120.0.208.66
