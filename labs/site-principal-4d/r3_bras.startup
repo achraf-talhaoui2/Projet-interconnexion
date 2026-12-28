@@ -4,3 +4,7 @@ ip a a 120.0.208.22/30 dev eth0
 ip a a 120.0.208.26/30 dev eth1 
 ip link set eth2 up         # R3 est la passerelle des box : 120.0.210.254
 ip a a 120.0.210.254/24 dev eth2
+
+# Relais DHCP : demandes recues sur eth2, envoyees au serveur du FAI
+chmod +x /usr/local/bin/dhcrelay
+/usr/local/bin/dhcrelay -4 -id eth2 -iu eth0 -iu eth1 120.0.209.11
