@@ -1,0 +1,17 @@
+# La box route entre la maison et le FAI
+sysctl -w net.ipv4.ip_forward=1
+
+ip link set eth0 up
+ip link set eth1 up
+
+# Cote maison : adresse fixe, c'est la passerelle du PC
+ip a a 192.168.1.1/24 dev eth1
+
+# NAT : tout ce qui sort par eth0 prend l'adresse publique de la box
+iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+
+# DHCP et relais DNS pour la maison
+dnsmasq
+
+# Cote FAI : demande une adresse au DHCP du FAI
+dhclient -nw eth0
