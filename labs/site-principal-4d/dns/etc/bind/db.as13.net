@@ -1,0 +1,13 @@
+$TTL 3600
+@       IN  SOA  ns1.as13.net. admin.as13.net. (
+            2026122801  ; numero de version, a augmenter a chaque modification
+            3600        ; refresh
+            600         ; retry
+            86400       ; expire
+            300 )       ; cache negatif
+        IN  NS   ns1.as13.net.
+
+ns1     IN  A    120.0.209.10
+dhcp    IN  A    120.0.209.11
+r1      IN  A    120.0.209.1
+r3      IN  A    120.0.210.254

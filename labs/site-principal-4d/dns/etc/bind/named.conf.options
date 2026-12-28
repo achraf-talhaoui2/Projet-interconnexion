@@ -1,0 +1,11 @@
+options {
+    directory "/var/cache/bind";
+    listen-on { any; };
+    listen-on-v6 { none; };
+
+    // On cherche les noms exterieurs seulement pour nos clients
+    recursion yes;
+    allow-recursion { 127.0.0.1; 120.0.208.0/20; };
+
+    dnssec-validation no;
+};
