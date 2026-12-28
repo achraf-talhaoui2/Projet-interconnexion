@@ -2,4 +2,5 @@
 
 ip a a 120.0.208.22/30 dev eth0 
 ip a a 120.0.208.26/30 dev eth1 
-
+ip link set eth2 up         # R3 est la passerelle des box : 120.0.210.254
+ip a a 120.0.210.254/24 dev eth2
