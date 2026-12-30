@@ -9,7 +9,7 @@
 - **Choix technique WSL2/Kathará** : abandon du tagging 802.1Q sur les conteneurs (`RTNETLINK: Operation not permitted`) au profit d'interfaces L3 dédiées.
 
 ## Sécurité & Routage
-- **SNAT** sur `fw` (`POSTROUTING`, `eth0`, `10.13.0.0/16` → `120.0.208.1`).
+- **SNAT** sur `fw` (`POSTROUTING`, `eth0`, `10.13.0.0/16` → `120.0.208.66`).
 - **Isolation VLAN 50** : règles `DROP` `10.13.50.0/24` vers `10.13.10.0/24` et `10.13.40.0/24` appliquées en tête de chaîne `FORWARD` sur `sw_l3` (le routage inter-VLAN étant local à `sw_l3`), et maintenues en cohérence sur `fw`.
 
 ## Validation
