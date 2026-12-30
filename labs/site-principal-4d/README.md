@@ -1,7 +1,7 @@
 # Partie 4D — Site Principal (AS 65013 / Groupe R5)
 
 ## Architecture
-- **Pare-feu (`fw`)** : `eth0` (`120.0.208.1/28` WAN/SNAT), `eth1` (`120.0.209.1/28` DMZ), `eth2` (`10.13.0.1/30` transit).
+- **Pare-feu (`fw`)** : `eth0` (`120.0.208.66/30` WAN/SNAT), `eth1` (`120.0.212.14/28` DMZ), `eth2` (`10.13.0.1/30` transit).
 - **Switch L3 (`sw_l3`)** : `eth0` (`10.13.0.2/30` vers `fw`), interfaces L3 dédiées sans tagging 802.1Q :
   - `eth1` : `10.13.20.254/24` (VLAN 20 — Employés)
   - `eth2` : `10.13.40.254/24` (VLAN 40 — Serveurs internes)
